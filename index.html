@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #06C755; /* สีเขียว LINE */
+            --primary: #06C755;
             --primary-dark: #05a546;
             --blue: #2563eb;
             --warning: #f59e0b;
@@ -18,33 +18,21 @@
         * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
         body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
         
-        /* Header & Mode Switch */
         header {
-            background: var(--card);
-            padding: 15px 20px;
+            background: var(--card); padding: 15px 20px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
         }
         header h1 { margin: 0; font-size: 1.25rem; color: var(--primary-dark); }
         .mode-btn {
-            background: #e5e7eb;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.9rem;
+            background: #e5e7eb; border: none; padding: 8px 14px;
+            border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
         }
         .mode-btn.admin-active { background: #1f2937; color: #fff; }
 
         .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
 
-        /* Tabs for User */
         .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
         .tab {
             flex: 1; padding: 12px; text-align: center; background: #fff;
@@ -53,7 +41,6 @@
         }
         .tab.active { border-color: var(--primary); color: var(--primary-dark); background: #ecfdf5; }
 
-        /* Card & Form */
         .card {
             background: var(--card); border-radius: 14px; padding: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 15px;
@@ -67,7 +54,6 @@
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
 
-        /* Price Box */
         .price-box {
             background: #eff6ff; border: 2px solid #bfdbfe;
             border-radius: 12px; padding: 15px; text-align: center; margin: 20px 0;
@@ -75,15 +61,14 @@
         .price-box .total { font-size: 2rem; font-weight: 700; color: var(--blue); }
         .price-detail { font-size: 0.9rem; color: #4b5563; margin-top: 5px; }
 
-        /* Buttons */
         .btn {
             width: 100%; padding: 15px; border: none; border-radius: 10px;
             font-size: 1.15rem; font-weight: 700; cursor: pointer; color: #fff;
             background: var(--primary); box-shadow: 0 4px 6px rgba(6, 199, 85, 0.25);
         }
+        .btn:disabled { background: #9ca3af; cursor: not-allowed; }
         .btn:active { transform: scale(0.98); }
 
-        /* Queue List (User View) */
         .queue-item {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px; border-bottom: 1px solid #e5e7eb;
@@ -95,7 +80,6 @@
         .badge.waiting { background: #fef3c7; color: #b45309; }
         .badge.done { background: #d1fae5; color: #065f46; }
 
-        /* Admin View (Large & Simple for Seniors) */
         .admin-card {
             background: #fff; border-radius: 16px; padding: 22px;
             margin-bottom: 18px; border-left: 8px solid var(--warning);
@@ -118,14 +102,18 @@
         .hidden { display: none; }
         .notice-box {
             background: #fefce8; border: 1px solid #fef08a; padding: 12px;
-            border-radius: 8px; font-size: 0.9rem; color: #854d0e; margin-bottom: 15px;
+            border-radius: 8px; font-size: 0.95rem; color: #854d0e; margin-bottom: 15px;
         }
+        .sync-status { font-size: 0.8rem; color: #059669; font-weight: 600; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🖨️ ระบบปริ้นท์ & เช็กคิว</h1>
+    <div>
+        <h1>🖨️ ระบบปริ้นท์ & เช็กคิว</h1>
+        <div id="syncIndicator" class="sync-status">🟢 เชื่อมต่อระบบออนไลน์แล้ว</div>
+    </div>
     <button id="toggleModeBtn" class="mode-btn" onclick="switchMode()">🔒 สำหรับร้านค้า</button>
 </header>
 
@@ -138,7 +126,6 @@
             <div class="tab" id="tabStatus" onclick="switchUserTab('status')">📋 เช็กสถานะคิว (<span id="activeCount">0</span>)</div>
         </div>
 
-        <!-- หน้าสั่งงาน -->
         <div id="orderView" class="card">
             <div class="row">
                 <div class="form-group">
@@ -176,11 +163,11 @@
             <div class="form-group">
                 <label>เข้าเล่มสันเกลียว (เลือกขนาด)</label>
                 <select id="spiralSize" onchange="calcPrice()">
-                    <option value="0" data-name="ไม่เข้าเล่ม">ไม่เข้าเล่ม (0 บาท)</option>
-                    <option value="18" data-name="สันเกลียว 8 มม.">ขนาด 8 มม. (18 บาท)</option>
-                    <option value="20" data-name="สันเกลียว 10 มม.">ขนาด 10 มม. (20 บาท)</option>
-                    <option value="22" data-name="สันเกลียว 12 มม.">ขนาด 12 มม. (22 บาท)</option>
-                    <option value="24" data-name="สันเกลียว 14 มม.">ขนาด 14 มม. (24 บาท)</option>
+                    <option value="0">ไม่เข้าเล่ม (0 บาท)</option>
+                    <option value="18">ขนาด 8 มม. (18 บาท)</option>
+                    <option value="20">ขนาด 10 มม. (20 บาท)</option>
+                    <option value="22">ขนาด 12 มม. (22 บาท)</option>
+                    <option value="24">ขนาด 14 มม. (24 บาท)</option>
                 </select>
             </div>
 
@@ -201,13 +188,12 @@
                 <div class="price-detail" id="priceBreakdown">กรุณาระบุจำนวนแผ่น</div>
             </div>
 
-            <button class="btn" onclick="submitOrder()">✅ ยืนยันรับคิว & คัดลอกส่งแชท LINE</button>
+            <button id="submitBtn" class="btn" onclick="submitOrder()">✅ ยืนยันรับคิว & คัดลอกส่งแชท LINE</button>
         </div>
 
-        <!-- หน้าเช็กคิว -->
         <div id="statusView" class="card hidden">
-            <h3 style="margin-top:0;">สถานะงานปริ้นท์วันนี้</h3>
-            <div id="userQueueList"></div>
+            <h3 style="margin-top:0;">สถานะงานปริ้นท์วันนี้ (อัปเดตอัตโนมัติ)</h3>
+            <div id="userQueueList">กำลังโหลดข้อมูล...</div>
         </div>
     </div>
 
@@ -216,22 +202,73 @@
         <div class="notice-box">
             💡 <b>คำแนะนำสำหรับร้าน:</b> ปริ้นท์เสร็จแล้วให้เขียน <b>เลขคิว</b> และ <b>ราคา</b> ลงมุมกระดาษ แล้วกดปุ่มสีเขียว <b>"เสร็จแล้ว"</b> เพื่อแจ้งนักเรียน
         </div>
-        <div id="adminQueueList"></div>
+        <div id="adminQueueList">กำลังโหลดข้อมูล...</div>
     </div>
 
 </div>
 
-<script>
-    // รหัสผ่านสำหรับเข้าหน้า Admin (เปลี่ยนได้ตามต้องการ)
-    const ADMIN_PIN = "1234";
-    // ใส่ LINE ID ของร้าน (เช่น @yourshop) เพื่อให้กดแล้วเด้งเข้าแชท LINE อัตโนมัติ
-    const LINE_OA_ID = ""; 
+<!-- เชื่อมต่อ Firebase SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    // ================= ตั้งค่าสำคัญตรงนี้ =================
+    const FIREBASE_DB_URL = "https://printsuan-cfed1-default-rtdb.asia-southeast1.firebasedatabase.app/"; 
+    const ADMIN_PIN = "1234"; // รหัสผ่านร้านค้า
+    const LINE_OA_ID = ""; // ใส่ @ชื่อไอดีไลน์ร้าน (ถ้ามี) เช่น "@printsuan"
+    // ===================================================
+
+    const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
+    const db = getDatabase(app);
+    const ordersRef = ref(db, 'orders');
 
     let isAdmin = false;
-    // โหลดข้อมูลคิวจากเครื่อง (หากต้องการให้ซิงก์ข้ามเครื่องแบบเรียลไทม์ 100% สามารถเชื่อม Firebase เพิ่มในส่วนนี้ได้)
-    let orders = JSON.parse(localStorage.getItem('schoolPrintOrders')) || [];
+    let currentOrders = [];
+    let isFirstLoad = true;
 
-    function calcPrice() {
+    // ฟังก์ชันเล่นเสียงแจ้งเตือน "ติ๊ง!" เมื่อมีคิวใหม่เข้าหน้าจอ Admin
+    function playNotificationSound() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, ctx.currentTime); // โน้ต A5
+            osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+        } catch (e) {}
+    }
+
+    // ดักฟังข้อมูลแบบ Real-time จาก Firebase
+    onValue(ordersRef, (snapshot) => {
+        const data = snapshot.val();
+        const newOrders = [];
+        if (data) {
+            Object.keys(data).forEach(key => {
+                newOrders.push({ key: key, ...data[key] });
+            });
+            // เรียงคิวใหม่ล่าสุดไว้บนสุด
+            newOrders.sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        // ถ้าเปิดหน้า Admin อยู่ และมีคิวใหม่เพิ่มเข้ามา ให้ส่งเสียงเตือน
+        if (!isFirstLoad && isAdmin && newOrders.length > currentOrders.length) {
+            playNotificationSound();
+        }
+        isFirstLoad = false;
+        currentOrders = newOrders;
+        renderQueues();
+    }, (error) => {
+        document.getElementById('syncIndicator').innerText = "🔴 ยังไม่ได้ใส่ลิงก์ Firebase หรือตั้งค่าไม่ถูกต้อง";
+        document.getElementById('syncIndicator').style.color = "#dc2626";
+    });
+
+    window.calcPrice = function() {
         const p1 = parseInt(document.getElementById('page1').value) || 0;
         const p2 = parseInt(document.getElementById('page2').value) || 0;
         const spiralPrice = parseInt(document.getElementById('spiralSize').value) || 0;
@@ -256,11 +293,11 @@
         return { total, details: details.join(', ') };
     }
 
-    function submitOrder() {
+    window.submitOrder = async function() {
         const name = document.getElementById('stuName').value.trim();
         const stuClass = document.getElementById('stuClass').value.trim();
         const pickup = document.getElementById('pickupTime').value;
-        const calc = calcPrice();
+        const calc = window.calcPrice();
 
         if (!name || !stuClass) {
             alert('กรุณากรอก ชื่อเล่น และ ชั้น/ห้อง ก่อนครับ');
@@ -271,53 +308,70 @@
             return;
         }
 
-        // สร้างเลขคิว เช่น #28-01
-        const day = new Date().getDate();
-        const nextNum = String(orders.length + 1).padStart(2, '0');
-        const qNum = `#${day}-${nextNum}`;
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "⏳ กำลังส่งข้อมูลคิว...";
 
-        const newOrder = {
-            id: Date.now(),
-            qNum: qNum,
-            name: name,
-            stuClass: stuClass,
-            pickup: pickup,
-            detail: calc.details,
-            total: calc.total,
-            status: 'waiting' // waiting | done | closed
-        };
+        try {
+            const day = new Date().getDate();
+            // รันเลขคิวตามจำนวนคิวที่มี + 1 (หรือสุ่มท้ายเล็กน้อยกันซ้ำ)
+            const nextNum = String(currentOrders.length + 1).padStart(2, '0');
+            const qNum = `#${day}-${nextNum}`;
 
-        orders.unshift(newOrder);
-        saveAndRender();
+            const newOrderRef = push(ordersRef);
+            await set(newOrderRef, {
+                qNum: qNum,
+                name: name,
+                stuClass: stuClass,
+                pickup: pickup,
+                detail: calc.details,
+                total: calc.total,
+                status: 'waiting',
+                timestamp: Date.now()
+            });
 
-        // สร้างข้อความสรุปสำหรับส่งเข้าแชท LINE
-        const msg = `📌 คิวงาน: ${qNum}\nชื่อ: ${name} (${stuClass})\nมารับ: ${pickup}\nรายละเอียด: ${calc.details}\nยอดประเมิน: ${calc.total} บาท\n(กำลังส่งไฟล์ตามไปครับ/ค่ะ)`;
-        
-        navigator.clipboard.writeText(msg).then(() => {
+            // เคลียร์ฟอร์ม
+            document.getElementById('page1').value = 0;
+            document.getElementById('page2').value = 0;
+            document.getElementById('spiralSize').value = 0;
+            document.getElementById('coverQty').value = 0;
+            window.calcPrice();
+
+            const msg = `📌 คิวงาน: ${qNum}\nชื่อ: ${name} (${stuClass})\nมารับ: ${pickup}\nรายละเอียด: ${calc.details}\nยอดประเมิน: ${calc.total} บาท\n(กำลังส่งไฟล์ตามไปครับ/ค่ะ)`;
+            
+            try { await navigator.clipboard.writeText(msg); } catch(e) {}
+
             alert(`รับคิวสำเร็จ! เลขคิวของคุณคือ ${qNum}\n\nระบบคัดลอกสรุปรายการให้แล้ว กดตกลงเพื่อไปวางในแชท LINE และส่งไฟล์ได้เลย`);
+            
             if (LINE_OA_ID) {
                 window.location.href = `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(msg)}`;
             } else {
-                switchUserTab('status');
+                window.switchUserTab('status');
             }
-        });
+        } catch (err) {
+            alert("เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "✅ ยืนยันรับคิว & คัดลอกส่งแชท LINE";
+        }
     }
 
-    function switchUserTab(tab) {
+    window.switchUserTab = function(tab) {
         document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
         document.getElementById('tabStatus').classList.toggle('active', tab === 'status');
         document.getElementById('orderView').classList.toggle('hidden', tab !== 'order');
         document.getElementById('statusView').classList.toggle('hidden', tab !== 'status');
-        renderQueues();
     }
 
-    function switchMode() {
+    window.switchMode = function() {
         if (!isAdmin) {
-            const pin = prompt("กรุณาใส่รหัสผ่านร้านค้า (ค่าเริ่มต้น 1234):");
+            const pin = prompt("กรุณาใส่รหัสผ่านร้านค้า:");
             if (pin !== ADMIN_PIN) {
                 alert("รหัสผ่านไม่ถูกต้อง");
                 return;
             }
+            // ปลดล็อกระบบเสียงบนเบราว์เซอร์เมื่อผู้ใหญ่กดเข้าโหมดร้านค้า
+            playNotificationSound();
             isAdmin = true;
             document.getElementById('toggleModeBtn').innerText = "👤 สลับไปหน้านักเรียน";
             document.getElementById('toggleModeBtn').classList.add('admin-active');
@@ -330,38 +384,26 @@
             document.getElementById('userSection').classList.remove('hidden');
             document.getElementById('adminSection').classList.add('hidden');
         }
-        renderQueues();
     }
 
-    function markDone(id) {
-        const order = orders.find(o => o.id === id);
-        if (order) {
-            order.status = 'done';
-            saveAndRender();
-        }
+    window.markDone = async function(key) {
+        await update(ref(db, `orders/${key}`), { status: 'done' });
     }
 
-    function closeOrder(id) {
+    window.closeOrder = async function(key) {
         if (confirm("ยืนยันว่านักเรียนรับของและจ่ายเงินเรียบร้อยแล้ว?")) {
-            orders = orders.filter(o => o.id !== id);
-            saveAndRender();
+            await remove(ref(db, `orders/${key}`));
         }
-    }
-
-    function saveAndRender() {
-        localStorage.setItem('schoolPrintOrders', JSON.stringify(orders));
-        renderQueues();
     }
 
     function renderQueues() {
-        document.getElementById('activeCount').innerText = orders.length;
+        document.getElementById('activeCount').innerText = currentOrders.length;
 
-        // Render ฝั่งนักเรียน
         const userList = document.getElementById('userQueueList');
-        if (orders.length === 0) {
+        if (currentOrders.length === 0) {
             userList.innerHTML = '<p style="text-align:center; color:#6b7280;">ยังไม่มีคิวงานในขณะนี้</p>';
         } else {
-            userList.innerHTML = orders.map(o => `
+            userList.innerHTML = currentOrders.map(o => `
                 <div class="queue-item">
                     <div>
                         <strong style="font-size:1.1rem;">${o.qNum} — ${o.name} (${o.stuClass})</strong>
@@ -374,12 +416,11 @@
             `).join('');
         }
 
-        // Render ฝั่งร้านค้า (ตัวหนังสือใหญ่)
         const adminList = document.getElementById('adminQueueList');
-        if (orders.length === 0) {
+        if (currentOrders.length === 0) {
             adminList.innerHTML = '<div class="card" style="text-align:center; font-size:1.3rem; color:#6b7280; padding:40px;">🎉 เคลียร์งานครบหมดแล้ว ไม่มีคิวค้างครับ</div>';
         } else {
-            adminList.innerHTML = orders.map(o => `
+            adminList.innerHTML = currentOrders.map(o => `
                 <div class="admin-card ${o.status === 'done' ? 'is-done' : ''}">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span class="admin-q-num">${o.qNum} — ${o.name} (${o.stuClass})</span>
@@ -393,15 +434,13 @@
                     </div>
                     <div class="admin-price">ยอดเก็บเงิน: ${o.total} บาท</div>
                     <div class="admin-actions">
-                        ${o.status !== 'done' ? `<button class="btn-done" onclick="markDone(${o.id})">✅ กดเมื่อปริ้นท์เสร็จแล้ว</button>` : ''}
-                        <button class="btn-close" onclick="closeOrder(${o.id})">รับของแล้ว (ลบคิว)</button>
+                        ${o.status !== 'done' ? `<button class="btn-done" onclick="markDone('${o.key}')">✅ กดเมื่อปริ้นท์เสร็จแล้ว</button>` : ''}
+                        <button class="btn-close" onclick="closeOrder('${o.key}')">รับของแล้ว (ลบคิว)</button>
                     </div>
                 </div>
             `).join('');
         }
     }
-
-    renderQueues();
 </script>
 
 </body>
