@@ -56,13 +56,11 @@
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
 
-        /* Rate Info Box */
         .rate-note {
             background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
             padding: 12px; font-size: 0.88rem; color: #92400e; margin-top: 8px; line-height: 1.5;
         }
 
-        /* Summary Box */
         .price-box {
             background: #eff6ff; border: 2px solid #bfdbfe;
             border-radius: 12px; padding: 15px; text-align: center; margin: 20px 0;
@@ -81,7 +79,6 @@
         }
         .btn:disabled { background: #9ca3af; cursor: not-allowed; }
 
-        /* User Queue Item */
         .queue-card {
             border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 15px; margin-bottom: 12px;
         }
@@ -105,7 +102,6 @@
             border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 6px;
         }
 
-        /* Admin View (Large & Clear for Seniors) */
         .admin-card {
             background: #fff; border-radius: 16px; padding: 20px;
             margin-bottom: 18px; border-left: 8px solid var(--orange);
@@ -144,7 +140,7 @@
 <header>
     <div>
         <h1>🖨️ PRINTSUAN</h1>
-        <div id="syncIndicator" class="sync-status">🟢 เชื่อมต่อระบบออนไลน์แล้ว</div>
+        <div id="syncIndicator" class="sync-status">⏳ กำลังตรวจสอบการเชื่อมต่อ...</div>
     </div>
     <div id="adminBadge" class="hidden" style="background:#1f2937; color:#fff; padding:6px 12px; border-radius:20px; font-size:0.85rem; font-weight:700;">
         โหมดร้านค้า (Admin)
@@ -186,11 +182,11 @@
             <div class="row">
                 <div class="form-group">
                     <label>ปริ้นท์ขาว-ดำ (จำนวนหน้า)</label>
-                    <input type="number" id="printBW" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="printBW" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
                 <div class="form-group">
                     <label>ปริ้นท์สี (จำนวนหน้า)</label>
-                    <input type="number" id="printColor" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="printColor" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
             <div class="rate-note">
@@ -203,11 +199,11 @@
             <div class="row">
                 <div class="form-group">
                     <label>ถ่าย 1 หน้า (แผ่นละ 2.-)</label>
-                    <input type="number" id="copy1" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="copy1" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
                 <div class="form-group">
                     <label>ถ่าย 2 หน้า (แผ่นละ 3.-)</label>
-                    <input type="number" id="copy2" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="copy2" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
 
@@ -229,7 +225,7 @@
                 </div>
                 <div class="form-group">
                     <label>จำนวน (แผ่น)</label>
-                    <input type="number" id="paperQty" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="paperQty" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
 
@@ -248,7 +244,7 @@
                 </div>
                 <div class="form-group">
                     <label>จำนวน (เล่ม)</label>
-                    <input type="number" id="spiralQty" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="spiralQty" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
 
@@ -264,13 +260,13 @@
                 </div>
                 <div class="form-group">
                     <label>จำนวน (อัน)</label>
-                    <input type="number" id="slideQty" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="slideQty" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
 
             <div class="form-group">
                 <label>ปกใสธรรมดา/สี/มีลาย (แผ่นละ 3 บาท) — ระบุจำนวนแผ่น</label>
-                <input type="number" id="coverQty" min="0" value="0" oninput="calcPrice()">
+                <input type="number" id="coverQty" min="0" placeholder="0" oninput="calcPrice()">
             </div>
 
             <!-- หมวด 5: เคลือบกระดาษ (ราคาฟิก) -->
@@ -288,7 +284,7 @@
                 </div>
                 <div class="form-group">
                     <label>จำนวน (แผ่น)</label>
-                    <input type="number" id="lamQty" min="0" value="0" oninput="calcPrice()">
+                    <input type="number" id="lamQty" min="0" placeholder="0" oninput="calcPrice()">
                 </div>
             </div>
 
@@ -299,7 +295,7 @@
 
             <div class="price-box">
                 <div class="est-badge" id="priceTypeBadge">ยอดประเมินเริ่มต้น</div>
-                <div class="total">เริ่มต้น <span id="totalPrice">0</span> บาท</div>
+                <div class="total">รวม <span id="totalPrice">0</span> บาท</div>
                 <div class="price-detail" id="priceBreakdown">กรุณาระบุรายการที่ต้องการ</div>
             </div>
 
@@ -328,84 +324,9 @@
 
 </div>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
-    // ================= ตั้งค่าสำคัญของร้านตรงนี้ =================
-    const FIREBASE_DB_URL = "https://printsuan-cfed1-default-rtdb.asia-southeast1.firebasedatabase.app/orders/-P7VmHQn8j1ALmppkGJ_"; 
-    const ADMIN_PIN = "1234"; // รหัสผ่านเข้าหน้า Admin (?admin=1)
-    const LINE_OA_ID = "@068xyvdr"; // ใส่ @ชื่อไอดีไลน์ร้าน (ถ้ามี)
-    const DEPOSIT_LIMIT = 100; // ยอดเกินกี่บาทถึงแจ้งเตือนให้โอนก่อนปริ้นท์
-    const PAYMENT_INFO = "พร้อมเพย์: 08X-XXX-XXXX (ชื่อบัญชีร้าน PRINTSUAN)"; // ใส่เลขบัญชี/พร้อมเพย์ร้าน
-    // ==========================================================
-
-    const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
-    const db = getDatabase(app);
-    const ordersRef = ref(db, 'orders');
-
-    let isAdmin = false;
-    let currentOrders = [];
-    let isFirstLoad = true;
-
-    // ตรวจสอบ URL (?admin=1 หรือ ?tab=status)
-    function checkUrlParams() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('admin') === '1') {
-            const pin = prompt("กรุณาใส่รหัสผ่านร้านค้า PRINTSUAN:");
-            if (pin === ADMIN_PIN) {
-                isAdmin = true;
-                document.getElementById('userSection').classList.add('hidden');
-                document.getElementById('adminSection').classList.remove('hidden');
-                document.getElementById('adminBadge').classList.remove('hidden');
-                playNotificationSound();
-            } else {
-                alert("รหัสผ่านไม่ถูกต้อง ระบบจะแสดงหน้าสำหรับนักเรียน");
-            }
-        } else if (params.get('tab') === 'status') {
-            window.switchUserTab('status');
-        }
-    }
-
-    function playNotificationSound() {
-        try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
-            gain.gain.setValueAtTime(0.3, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.5);
-        } catch (e) {}
-    }
-
-    onValue(ordersRef, (snapshot) => {
-        const data = snapshot.val();
-        const newOrders = [];
-        if (data) {
-            Object.keys(data).forEach(key => {
-                newOrders.push({ key: key, ...data[key] });
-            });
-            newOrders.sort((a, b) => b.timestamp - a.timestamp);
-        }
-
-        if (!isFirstLoad && isAdmin && newOrders.length > currentOrders.length) {
-            playNotificationSound();
-        }
-        isFirstLoad = false;
-        currentOrders = newOrders;
-        window.renderQueues();
-    }, (error) => {
-        document.getElementById('syncIndicator').innerText = "🔴 ยังไม่ได้ใส่ลิงก์ Firebase หรือตั้งค่าไม่ถูกต้อง";
-        document.getElementById('syncIndicator').style.color = "#dc2626";
-    });
-
-    window.calcPrice = function() {
+<!-- 1. สคริปต์คำนวณราคาและสลับหน้าจอ -->
+<script>
+    function calcPrice() {
         const pBW = parseInt(document.getElementById('printBW').value) || 0;
         const pColor = parseInt(document.getElementById('printColor').value) || 0;
         const c1 = parseInt(document.getElementById('copy1').value) || 0;
@@ -433,8 +354,7 @@
         const lamName = lamSel.options[lamSel.selectedIndex].dataset.name;
         const lamQty = parseInt(document.getElementById('lamQty').value) || 0;
 
-        // คำนวณราคาเริ่มต้น
-        const estPrint = (pBW * 2) + (pColor * 3); // เรทเริ่มต้น ขาวดำ 2.-, สี 3.-
+        const estPrint = (pBW * 2) + (pColor * 3);
         const fixedCost = (c1 * 2) + (c2 * 3) + (paperPrice * paperQty) + (spiralPrice * spiralQty) + (slidePrice * slideQty) + (coverQty * 3) + (lamPrice * lamQty);
         const totalEst = estPrint + fixedCost;
 
@@ -459,19 +379,122 @@
         return { totalEst, fixedCost, hasVariablePrint, details: details.join(', ') };
     }
 
+    function switchUserTab(tab) {
+        document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
+        document.getElementById('tabStatus').classList.toggle('active', tab === 'status');
+        document.getElementById('orderView').classList.toggle('hidden', tab !== 'order');
+        document.getElementById('statusView').classList.toggle('hidden', tab !== 'status');
+    }
+</script>
+
+<!-- 2. สคริปต์เชื่อมต่อฐานข้อมูล Firebase -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    // ================= ตั้งค่าสำคัญของร้านตรงนี้ =================
+    const FIREBASE_DB_URL = "https://printsuan-cfed1-default-rtdb.asia-southeast1.firebasedatabase.app/"; 
+    const ADMIN_PIN = "1234"; // รหัสผ่านเข้าหน้า Admin (?admin=1)
+    const LINE_OA_ID = "@068xyvdr"; // ใส่ @ชื่อไอดีไลน์ร้าน (ถ้ามี)
+    const DEPOSIT_LIMIT = 100; // ยอดเกิน 100 บาทแจ้งเตือนโอนก่อนปริ้นท์
+    const PAYMENT_INFO = "พร้อมเพย์: 08X-XXX-XXXX (ชื่อบัญชีร้าน PRINTSUAN)";
+    // ==========================================================
+
+    let db = null;
+    let ordersRef = null;
+    let isAdmin = false;
+    let currentOrders = [];
+    let isFirstLoad = true;
+
+    if (FIREBASE_DB_URL.startsWith("https://")) {
+        try {
+            const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
+            db = getDatabase(app);
+            ordersRef = ref(db, 'orders');
+
+            onValue(ordersRef, (snapshot) => {
+                document.getElementById('syncIndicator').innerText = "🟢 เชื่อมต่อระบบออนไลน์แล้ว";
+                document.getElementById('syncIndicator').style.color = "#059669";
+                const data = snapshot.val();
+                const newOrders = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        newOrders.push({ key: key, ...data[key] });
+                    });
+                    newOrders.sort((a, b) => b.timestamp - a.timestamp);
+                }
+
+                if (!isFirstLoad && isAdmin && newOrders.length > currentOrders.length) {
+                    playNotificationSound();
+                }
+                isFirstLoad = false;
+                currentOrders = newOrders;
+                window.renderQueues();
+            }, (error) => {
+                document.getElementById('syncIndicator').innerText = "🔴 เชื่อมต่อ Firebase ไม่สำเร็จ (เช็กสิทธิ์ Rules)";
+                document.getElementById('syncIndicator').style.color = "#dc2626";
+            });
+        } catch (e) {
+            document.getElementById('syncIndicator').innerText = "🔴 ลิงก์ Firebase ไม่ถูกต้อง";
+            document.getElementById('syncIndicator').style.color = "#dc2626";
+        }
+    } else {
+        document.getElementById('syncIndicator').innerText = "⚠️ ยังไม่ได้ใส่ลิงก์ Firebase (คำนวณราคาได้ แต่ส่งคิวออนไลน์ไม่ได้)";
+        document.getElementById('syncIndicator').style.color = "#d97706";
+    }
+
+    function checkUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+            const pin = prompt("กรุณาใส่รหัสผ่านร้านค้า PRINTSUAN:");
+            if (pin === ADMIN_PIN) {
+                isAdmin = true;
+                document.getElementById('userSection').classList.add('hidden');
+                document.getElementById('adminSection').classList.remove('hidden');
+                document.getElementById('adminBadge').classList.remove('hidden');
+                playNotificationSound();
+            } else {
+                alert("รหัสผ่านไม่ถูกต้อง ระบบจะแสดงหน้าสำหรับนักเรียน");
+            }
+        } else if (params.get('tab') === 'status') {
+            switchUserTab('status');
+        }
+    }
+
+    function playNotificationSound() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+        } catch (e) {}
+    }
+
     window.submitOrder = async function() {
         const name = document.getElementById('stuName').value.trim();
         const stuClass = document.getElementById('stuClass').value.trim();
         const pickup = document.getElementById('pickupTime').value;
         const note = document.getElementById('orderNote').value.trim();
-        const calc = window.calcPrice();
+        const calc = calcPrice();
 
         if (!name || !stuClass) {
             alert('กรุณากรอก ชื่อเล่น และ ชั้น/ห้อง ก่อนครับ');
             return;
         }
         if (calc.totalEst === 0) {
-            alert('กรุณาระบุรายการที่ต้องการครับ');
+            alert('กรุณาระบุรายการและจำนวนที่ต้องการครับ');
+            return;
+        }
+        if (!ordersRef) {
+            alert('ยังไม่ได้ตั้งค่าลิงก์ Firebase ในโค้ด จึงไม่สามารถส่งคิวออนไลน์ได้ครับ');
             return;
         }
 
@@ -483,9 +506,6 @@
             const day = new Date().getDate();
             const nextNum = String(currentOrders.length + 1).padStart(2, '0');
             const qNum = `#${day}-${nextNum}`;
-
-            // สถานะเริ่มต้น: ถ้ามีงานปริ้นท์ต้องประเมินราคา -> 'quoting' (รอร้านแจ้งราคา)
-            // ถ้าไม่มีงานปริ้นท์ (ราคาฟิกทั้งหมด) -> 'printing' (พร้อมทำได้เลย)
             const initialStatus = calc.hasVariablePrint ? 'quoting' : 'printing';
 
             const newOrderRef = push(ordersRef);
@@ -509,7 +529,7 @@
             if (LINE_OA_ID) {
                 window.location.href = `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(msg)}`;
             } else {
-                window.switchUserTab('status');
+                switchUserTab('status');
             }
         } catch (err) {
             alert("เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่ครับ");
@@ -519,21 +539,12 @@
         }
     }
 
-    window.switchUserTab = function(tab) {
-        document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
-        document.getElementById('tabStatus').classList.toggle('active', tab === 'status');
-        document.getElementById('orderView').classList.toggle('hidden', tab !== 'order');
-        document.getElementById('statusView').classList.toggle('hidden', tab !== 'status');
-    }
-
-    // นักเรียนกดยืนยันราคาที่ร้านแจ้งมา
     window.studentConfirmPrice = async function(key) {
         if (confirm("ยืนยันตกลงราคานี้ เพื่อให้ทางร้านเริ่มปริ้นท์งานใช่ไหมครับ?")) {
             await update(ref(db, `orders/${key}`), { status: 'printing' });
         }
     }
 
-    // ร้านค้ากรอกราคาสุทธิและส่งให้นักเรียนยืนยัน
     window.adminSendQuote = async function(key) {
         const inputEl = document.getElementById(`priceInput_${key}`);
         const price = parseInt(inputEl.value) || 0;
@@ -547,12 +558,10 @@
         });
     }
 
-    // ร้านค้ากดว่าปริ้นท์เสร็จแล้ว
     window.adminMarkDone = async function(key) {
         await update(ref(db, `orders/${key}`), { status: 'done' });
     }
 
-    // ร้านค้าปิดงานเมื่อรับของแล้ว
     window.adminCloseOrder = async function(key) {
         if (confirm("ยืนยันว่านักเรียนรับของและชำระเงินเรียบร้อยแล้ว?")) {
             await remove(ref(db, `orders/${key}`));
@@ -570,7 +579,6 @@
             o.qNum.toLowerCase().includes(keyword)
         );
 
-        // Render ฝั่งนักเรียน
         const userList = document.getElementById('userQueueList');
         if (filteredOrders.length === 0) {
             userList.innerHTML = '<p style="text-align:center; color:#6b7280;">ยังไม่มีคิวงานในขณะนี้</p>';
@@ -612,7 +620,6 @@
             }).join('');
         }
 
-        // Render ฝั่งร้านค้า (Admin)
         const adminList = document.getElementById('adminQueueList');
         if (currentOrders.length === 0) {
             adminList.innerHTML = '<div class="card" style="text-align:center; font-size:1.3rem; color:#6b7280; padding:40px;">🎉 เคลียร์งานครบหมดแล้ว ไม่มีคิวค้างครับ</div>';
