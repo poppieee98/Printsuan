@@ -12,47 +12,74 @@
             --blue: #2563eb;
             --orange: #ea580c;
             --warning: #f59e0b;
-            --bg: #f3f4f6;
+            --pastel-pink: #fcdff0;
+            --pastel-blue: #ddf4fc;
+            --bg: #f8fafc;
             --card: #ffffff;
-            --text: #1f2937;
+            --text: #2b211e;
         }
         * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
         body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; }
         
+        /* หัวเว็บแบ่งสีพาสเทล ชมพู-ฟ้า ให้กลืนกับโลโก้แบบไร้รอยต่อ */
         header {
-            background: var(--card); padding: 15px 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(90deg, var(--pastel-pink) 0%, var(--pastel-pink) 50%, var(--pastel-blue) 50%, var(--pastel-blue) 100%);
+            padding: 8px 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             position: sticky; top: 0; z-index: 100;
+            border-bottom: 2px solid #ffffff;
         }
-        header h1 { margin: 0; font-size: 1.4rem; color: var(--primary-dark); letter-spacing: 0.5px; }
-        .sync-status { font-size: 0.8rem; color: #059669; font-weight: 600; }
+        .brand-logo {
+            height: 62px;
+            width: auto;
+            max-width: 90%;
+            object-fit: contain;
+            display: block;
+        }
+        .sync-status { 
+            font-size: 0.78rem; color: #047857; font-weight: 700; 
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2px 10px; border-radius: 12px; margin-top: 2px;
+        }
+        #adminBadge {
+            position: absolute; right: 12px; top: 10px;
+            background: #2b211e; color: #fff; padding: 4px 10px; 
+            border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+        }
 
-        .container { max-width: 640px; margin: 20px auto; padding: 0 15px; }
+        .container { max-width: 640px; margin: 18px auto; padding: 0 15px; }
 
         .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
         .tab {
             flex: 1; padding: 12px; text-align: center; background: #fff;
-            border-radius: 10px; font-weight: 700; cursor: pointer;
-            border: 2px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-radius: 12px; font-weight: 700; cursor: pointer;
+            border: 2px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: all 0.2s;
         }
-        .tab.active { border-color: var(--primary); color: var(--primary-dark); background: #ecfdf5; }
+        .tab.active { 
+            border-color: #38bdf8; color: #0369a1; 
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%); 
+        }
 
         .card {
-            background: var(--card); border-radius: 14px; padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 15px;
+            background: var(--card); border-radius: 16px; padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px;
+            border: 1px solid #f1f5f9;
         }
         .section-title {
-            font-size: 1.05rem; font-weight: 700; color: #111827;
-            background: #f9fafb; padding: 8px 12px; border-radius: 8px;
-            border-left: 4px solid var(--primary); margin: 18px 0 12px 0;
+            font-size: 1.05rem; font-weight: 700; color: var(--text);
+            background: linear-gradient(90deg, #fdf2f8 0%, #f0f9ff 100%);
+            padding: 8px 12px; border-radius: 8px;
+            border-left: 4px solid #f472b6; margin: 18px 0 12px 0;
         }
         .form-group { margin-bottom: 12px; }
         label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.95rem; }
         input[type="text"], input[type="number"], select {
             width: 100%; padding: 10px 12px; border: 1.5px solid #d1d5db;
-            border-radius: 8px; font-size: 1rem; background: #fff;
+            border-radius: 10px; font-size: 1rem; background: #fff;
         }
+        input:focus, select:focus { outline: none; border-color: #38bdf8; }
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
 
@@ -62,18 +89,20 @@
         }
 
         .price-box {
-            background: #eff6ff; border: 2px solid #bfdbfe;
-            border-radius: 12px; padding: 15px; text-align: center; margin: 20px 0;
+            background: linear-gradient(135deg, #fdf2f8 0%, #e0f2fe 100%);
+            border: 2px solid #bae6fd;
+            border-radius: 14px; padding: 16px; text-align: center; margin: 20px 0;
         }
-        .price-box .total { font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+        .price-box .total { font-size: 1.85rem; font-weight: 700; color: var(--blue); }
         .price-detail { font-size: 0.9rem; color: #374151; margin-top: 6px; line-height: 1.4; }
         .est-badge {
-            display: inline-block; background: #dbeafe; color: #1e40af;
-            font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 5px;
+            display: inline-block; background: #ffffff; color: #0369a1;
+            font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 12px; 
+            margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
 
         .btn {
-            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            width: 100%; padding: 15px; border: none; border-radius: 12px;
             font-size: 1.1rem; font-weight: 700; cursor: pointer; color: #fff;
             background: var(--primary); box-shadow: 0 4px 6px rgba(6, 199, 85, 0.25);
         }
@@ -81,6 +110,7 @@
 
         .queue-card {
             border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 15px; margin-bottom: 12px;
+            background: #fff;
         }
         .queue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .badge { padding: 5px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
@@ -138,13 +168,9 @@
 <body>
 
 <header>
-    <div>
-        <h1>🖨️ PRINTSUAN</h1>
-        <div id="syncIndicator" class="sync-status">⏳ กำลังตรวจสอบการเชื่อมต่อ...</div>
-    </div>
-    <div id="adminBadge" class="hidden" style="background:#1f2937; color:#fff; padding:6px 12px; border-radius:20px; font-size:0.85rem; font-weight:700;">
-        โหมดร้านค้า (Admin)
-    </div>
+    <img src="logo~2.jpg" alt="PRINTSUAN" class="brand-logo">
+    <div id="syncIndicator" class="sync-status">⏳ กำลังตรวจสอบการเชื่อมต่อ...</div>
+    <div id="adminBadge" class="hidden">Admin</div>
 </header>
 
 <div class="container">
@@ -395,7 +421,7 @@
     // ================= ตั้งค่าสำคัญของร้านตรงนี้ =================
     const FIREBASE_DB_URL = "https://printsuan-cfed1-default-rtdb.asia-southeast1.firebasedatabase.app/"; 
     const ADMIN_PIN = "1234"; // รหัสผ่านเข้าหน้า Admin (?admin=1)
-    const LINE_OA_ID = "@068xyvdr"; // ใส่ @ชื่อไอดีไลน์ร้าน (ถ้ามี)
+    const LINE_OA_ID = "@068xyvdr"; // ใส่ @ชื่อไอดีไลน์ร้าน (เช่น "@printsuan")
     const DEPOSIT_LIMIT = 100; // ยอดเกิน 100 บาทแจ้งเตือนโอนก่อนปริ้นท์
     const PAYMENT_INFO = "พร้อมเพย์: 08X-XXX-XXXX (ชื่อบัญชีร้าน PRINTSUAN)";
     // ==========================================================
@@ -414,7 +440,7 @@
 
             onValue(ordersRef, (snapshot) => {
                 document.getElementById('syncIndicator').innerText = "🟢 เชื่อมต่อระบบออนไลน์แล้ว";
-                document.getElementById('syncIndicator').style.color = "#059669";
+                document.getElementById('syncIndicator').style.color = "#047857";
                 const data = snapshot.val();
                 const newOrders = [];
                 if (data) {
@@ -521,13 +547,15 @@
                 timestamp: Date.now()
             });
 
-            const msg = `📌 คิวงาน PRINTSUAN: ${qNum}\nชื่อ: ${name} (${stuClass})\nมารับ: ${pickup}\nรายการ: ${calc.details}\n${note ? 'โน้ต: ' + note + '\n' : ''}ยอดประเมินเริ่มต้น: ${calc.totalEst} บาท\n(กำลังส่งไฟล์ตามไปครับ/ค่ะ)`;
+            const msg = `📌 คิวงาน PRINTSUAN: ${qNum}\nชื่อ: ${name} (${stuClass})\nมารับ: ${pickup}\nรายการ: ${calc.details}${note ? '\nโน้ต: ' + note : ''}\nยอดประเมินเริ่มต้น: ${calc.totalEst} บาท`;
             try { await navigator.clipboard.writeText(msg); } catch(e) {}
 
-            alert(`รับคิวสำเร็จ! เลขคิวของคุณคือ ${qNum}\n\nระบบคัดลอกรายการให้แล้ว กดตกลงเพื่อส่งไฟล์ในแชท LINE และรอเช็กยอดสุทธิในหน้าสถานะคิวครับ`);
+            alert(`รับคิวสำเร็จ! เลขคิวของคุณคือ ${qNum}\n\nระบบคัดลอกรายการให้แล้ว กดตกลงเพื่อสลับเข้าห้องแชทในแอป LINE และกดส่งไฟล์ได้เลยครับ`);
             
-            if (LINE_OA_ID) {
-                window.location.href = `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(msg)}`;
+            const cleanLineId = LINE_OA_ID.trim();
+            if (cleanLineId) {
+                const encodedMsg = encodeURIComponent(msg);
+                window.location.href = `line://oaMessage/${cleanLineId}/?${encodedMsg}`;
             } else {
                 switchUserTab('status');
             }
