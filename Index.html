@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสั่งงาน & เช็กคิวปริ้นท์เอกสาร</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #06C755; /* สีเขียว LINE */
+            --primary-dark: #05a546;
+            --blue: #2563eb;
+            --warning: #f59e0b;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+        }
+        * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+        
+        /* Header & Mode Switch */
+        header {
+            background: var(--card);
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { margin: 0; font-size: 1.25rem; color: var(--primary-dark); }
+        .mode-btn {
+            background: #e5e7eb;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .mode-btn.admin-active { background: #1f2937; color: #fff; }
+
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+
+        /* Tabs for User */
+        .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+        .tab {
+            flex: 1; padding: 12px; text-align: center; background: #fff;
+            border-radius: 10px; font-weight: 700; cursor: pointer;
+            border: 2px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .tab.active { border-color: var(--primary); color: var(--primary-dark); background: #ecfdf5; }
+
+        /* Card & Form */
+        .card {
+            background: var(--card); border-radius: 14px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 15px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+        input[type="text"], input[type="number"], select {
+            width: 100%; padding: 12px; border: 1.5px solid #d1d5db;
+            border-radius: 8px; font-size: 1rem;
+        }
+        .row { display: flex; gap: 10px; }
+        .row > div { flex: 1; }
+
+        /* Price Box */
+        .price-box {
+            background: #eff6ff; border: 2px solid #bfdbfe;
+            border-radius: 12px; padding: 15px; text-align: center; margin: 20px 0;
+        }
+        .price-box .total { font-size: 2rem; font-weight: 700; color: var(--blue); }
+        .price-detail { font-size: 0.9rem; color: #4b5563; margin-top: 5px; }
+
+        /* Buttons */
+        .btn {
+            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            font-size: 1.15rem; font-weight: 700; cursor: pointer; color: #fff;
+            background: var(--primary); box-shadow: 0 4px 6px rgba(6, 199, 85, 0.25);
+        }
+        .btn:active { transform: scale(0.98); }
+
+        /* Queue List (User View) */
+        .queue-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px; border-bottom: 1px solid #e5e7eb;
+        }
+        .queue-item:last-child { border-bottom: none; }
+        .badge {
+            padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+        }
+        .badge.waiting { background: #fef3c7; color: #b45309; }
+        .badge.done { background: #d1fae5; color: #065f46; }
+
+        /* Admin View (Large & Simple for Seniors) */
+        .admin-card {
+            background: #fff; border-radius: 16px; padding: 22px;
+            margin-bottom: 18px; border-left: 8px solid var(--warning);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .admin-card.is-done { border-left-color: var(--primary); background: #f0fdf4; }
+        .admin-q-num { font-size: 1.8rem; font-weight: 700; color: #111827; }
+        .admin-info { font-size: 1.25rem; margin: 8px 0; line-height: 1.5; }
+        .admin-price { font-size: 1.4rem; font-weight: 700; color: var(--blue); margin-bottom: 15px; }
+        .admin-actions { display: flex; gap: 12px; }
+        .btn-done {
+            flex: 2; padding: 16px; font-size: 1.25rem; font-weight: 700;
+            background: var(--primary); color: #fff; border: none; border-radius: 10px; cursor: pointer;
+        }
+        .btn-close {
+            flex: 1; padding: 16px; font-size: 1.1rem; font-weight: 700;
+            background: #6b7280; color: #fff; border: none; border-radius: 10px; cursor: pointer;
+        }
+
+        .hidden { display: none; }
+        .notice-box {
+            background: #fefce8; border: 1px solid #fef08a; padding: 12px;
+            border-radius: 8px; font-size: 0.9rem; color: #854d0e; margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🖨️ ระบบปริ้นท์ & เช็กคิว</h1>
+    <button id="toggleModeBtn" class="mode-btn" onclick="switchMode()">🔒 สำหรับร้านค้า</button>
+</header>
+
+<div class="container">
+
+    <!-- ==================== ฝั่งนักเรียน (USER VIEW) ==================== -->
+    <div id="userSection">
+        <div class="tabs">
+            <div class="tab active" id="tabOrder" onclick="switchUserTab('order')">📝 สั่งปริ้นท์ / คำนวณราคา</div>
+            <div class="tab" id="tabStatus" onclick="switchUserTab('status')">📋 เช็กสถานะคิว (<span id="activeCount">0</span>)</div>
+        </div>
+
+        <!-- หน้าสั่งงาน -->
+        <div id="orderView" class="card">
+            <div class="row">
+                <div class="form-group">
+                    <label>ชื่อเล่นนักเรียน *</label>
+                    <input type="text" id="stuName" placeholder="เช่น น้องบีม">
+                </div>
+                <div class="form-group">
+                    <label>ชั้น / ห้อง *</label>
+                    <input type="text" id="stuClass" placeholder="เช่น ม.4/1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>เวลามารับงาน</label>
+                <select id="pickupTime">
+                    <option value="พักเที่ยง (12:00 น.)">พักเที่ยง (12:00 น.)</option>
+                    <option value="เลิกเรียน (16:00 น.)">เลิกเรียน (16:00 น.)</option>
+                    <option value="มารับทันที / รอรับหน้าร้าน">มารับทันที / รอรับหน้าร้าน</option>
+                </select>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 18px 0;">
+
+            <div class="row">
+                <div class="form-group">
+                    <label>ถ่าย/ปริ้นท์ 1 หน้า (แผ่นละ 2.-)</label>
+                    <input type="number" id="page1" min="0" value="0" oninput="calcPrice()">
+                </div>
+                <div class="form-group">
+                    <label>ถ่าย/ปริ้นท์ 2 หน้า (แผ่นละ 3.-)</label>
+                    <input type="number" id="page2" min="0" value="0" oninput="calcPrice()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>เข้าเล่มสันเกลียว (เลือกขนาด)</label>
+                <select id="spiralSize" onchange="calcPrice()">
+                    <option value="0" data-name="ไม่เข้าเล่ม">ไม่เข้าเล่ม (0 บาท)</option>
+                    <option value="18" data-name="สันเกลียว 8 มม.">ขนาด 8 มม. (18 บาท)</option>
+                    <option value="20" data-name="สันเกลียว 10 มม.">ขนาด 10 มม. (20 บาท)</option>
+                    <option value="22" data-name="สันเกลียว 12 มม.">ขนาด 12 มม. (22 บาท)</option>
+                    <option value="24" data-name="สันเกลียว 14 มม.">ขนาด 14 มม. (24 บาท)</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>จำนวนเล่มที่เข้าสันเกลียว</label>
+                    <input type="number" id="spiralQty" min="1" value="1" oninput="calcPrice()">
+                </div>
+                <div class="form-group">
+                    <label>ปกใส (แผ่นละ 3.-)</label>
+                    <input type="number" id="coverQty" min="0" value="0" oninput="calcPrice()">
+                </div>
+            </div>
+
+            <div class="price-box">
+                <div>ยอดประเมินทั้งหมด</div>
+                <div class="total"><span id="totalPrice">0</span> บาท</div>
+                <div class="price-detail" id="priceBreakdown">กรุณาระบุจำนวนแผ่น</div>
+            </div>
+
+            <button class="btn" onclick="submitOrder()">✅ ยืนยันรับคิว & คัดลอกส่งแชท LINE</button>
+        </div>
+
+        <!-- หน้าเช็กคิว -->
+        <div id="statusView" class="card hidden">
+            <h3 style="margin-top:0;">สถานะงานปริ้นท์วันนี้</h3>
+            <div id="userQueueList"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ฝั่งร้านค้า (ADMIN VIEW) ==================== -->
+    <div id="adminSection" class="hidden">
+        <div class="notice-box">
+            💡 <b>คำแนะนำสำหรับร้าน:</b> ปริ้นท์เสร็จแล้วให้เขียน <b>เลขคิว</b> และ <b>ราคา</b> ลงมุมกระดาษ แล้วกดปุ่มสีเขียว <b>"เสร็จแล้ว"</b> เพื่อแจ้งนักเรียน
+        </div>
+        <div id="adminQueueList"></div>
+    </div>
+
+</div>
+
+<script>
+    // รหัสผ่านสำหรับเข้าหน้า Admin (เปลี่ยนได้ตามต้องการ)
+    const ADMIN_PIN = "1234";
+    // ใส่ LINE ID ของร้าน (เช่น @yourshop) เพื่อให้กดแล้วเด้งเข้าแชท LINE อัตโนมัติ
+    const LINE_OA_ID = ""; 
+
+    let isAdmin = false;
+    // โหลดข้อมูลคิวจากเครื่อง (หากต้องการให้ซิงก์ข้ามเครื่องแบบเรียลไทม์ 100% สามารถเชื่อม Firebase เพิ่มในส่วนนี้ได้)
+    let orders = JSON.parse(localStorage.getItem('schoolPrintOrders')) || [];
+
+    function calcPrice() {
+        const p1 = parseInt(document.getElementById('page1').value) || 0;
+        const p2 = parseInt(document.getElementById('page2').value) || 0;
+        const spiralPrice = parseInt(document.getElementById('spiralSize').value) || 0;
+        const spiralQty = parseInt(document.getElementById('spiralQty').value) || 1;
+        const coverQty = parseInt(document.getElementById('coverQty').value) || 0;
+
+        const costP1 = p1 * 2;
+        const costP2 = p2 * 3;
+        const costSpiral = spiralPrice * (spiralPrice > 0 ? spiralQty : 0);
+        const costCover = coverQty * 3;
+
+        const total = costP1 + costP2 + costSpiral + costCover;
+        document.getElementById('totalPrice').innerText = total;
+
+        let details = [];
+        if (p1 > 0) details.push(`1 หน้า ${p1} แผ่น (${costP1}.-)`);
+        if (p2 > 0) details.push(`2 หน้า ${p2} แผ่น (${costP2}.-)`);
+        if (costSpiral > 0) details.push(`เข้าเล่ม ${spiralQty} เล่ม (${costSpiral}.-)`);
+        if (coverQty > 0) details.push(`ปกใส ${coverQty} แผ่น (${costCover}.-)`);
+
+        document.getElementById('priceBreakdown').innerText = details.length > 0 ? details.join(' + ') : 'กรุณาระบุจำนวนแผ่น';
+        return { total, details: details.join(', ') };
+    }
+
+    function submitOrder() {
+        const name = document.getElementById('stuName').value.trim();
+        const stuClass = document.getElementById('stuClass').value.trim();
+        const pickup = document.getElementById('pickupTime').value;
+        const calc = calcPrice();
+
+        if (!name || !stuClass) {
+            alert('กรุณากรอก ชื่อเล่น และ ชั้น/ห้อง ก่อนครับ');
+            return;
+        }
+        if (calc.total === 0) {
+            alert('กรุณาระบุจำนวนหน้าหรือบริการที่ต้องการครับ');
+            return;
+        }
+
+        // สร้างเลขคิว เช่น #28-01
+        const day = new Date().getDate();
+        const nextNum = String(orders.length + 1).padStart(2, '0');
+        const qNum = `#${day}-${nextNum}`;
+
+        const newOrder = {
+            id: Date.now(),
+            qNum: qNum,
+            name: name,
+            stuClass: stuClass,
+            pickup: pickup,
+            detail: calc.details,
+            total: calc.total,
+            status: 'waiting' // waiting | done | closed
+        };
+
+        orders.unshift(newOrder);
+        saveAndRender();
+
+        // สร้างข้อความสรุปสำหรับส่งเข้าแชท LINE
+        const msg = `📌 คิวงาน: ${qNum}\nชื่อ: ${name} (${stuClass})\nมารับ: ${pickup}\nรายละเอียด: ${calc.details}\nยอดประเมิน: ${calc.total} บาท\n(กำลังส่งไฟล์ตามไปครับ/ค่ะ)`;
+        
+        navigator.clipboard.writeText(msg).then(() => {
+            alert(`รับคิวสำเร็จ! เลขคิวของคุณคือ ${qNum}\n\nระบบคัดลอกสรุปรายการให้แล้ว กดตกลงเพื่อไปวางในแชท LINE และส่งไฟล์ได้เลย`);
+            if (LINE_OA_ID) {
+                window.location.href = `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(msg)}`;
+            } else {
+                switchUserTab('status');
+            }
+        });
+    }
+
+    function switchUserTab(tab) {
+        document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
+        document.getElementById('tabStatus').classList.toggle('active', tab === 'status');
+        document.getElementById('orderView').classList.toggle('hidden', tab !== 'order');
+        document.getElementById('statusView').classList.toggle('hidden', tab !== 'status');
+        renderQueues();
+    }
+
+    function switchMode() {
+        if (!isAdmin) {
+            const pin = prompt("กรุณาใส่รหัสผ่านร้านค้า (ค่าเริ่มต้น 1234):");
+            if (pin !== ADMIN_PIN) {
+                alert("รหัสผ่านไม่ถูกต้อง");
+                return;
+            }
+            isAdmin = true;
+            document.getElementById('toggleModeBtn').innerText = "👤 สลับไปหน้านักเรียน";
+            document.getElementById('toggleModeBtn').classList.add('admin-active');
+            document.getElementById('userSection').classList.add('hidden');
+            document.getElementById('adminSection').classList.remove('hidden');
+        } else {
+            isAdmin = false;
+            document.getElementById('toggleModeBtn').innerText = "🔒 สำหรับร้านค้า";
+            document.getElementById('toggleModeBtn').classList.remove('admin-active');
+            document.getElementById('userSection').classList.remove('hidden');
+            document.getElementById('adminSection').classList.add('hidden');
+        }
+        renderQueues();
+    }
+
+    function markDone(id) {
+        const order = orders.find(o => o.id === id);
+        if (order) {
+            order.status = 'done';
+            saveAndRender();
+        }
+    }
+
+    function closeOrder(id) {
+        if (confirm("ยืนยันว่านักเรียนรับของและจ่ายเงินเรียบร้อยแล้ว?")) {
+            orders = orders.filter(o => o.id !== id);
+            saveAndRender();
+        }
+    }
+
+    function saveAndRender() {
+        localStorage.setItem('schoolPrintOrders', JSON.stringify(orders));
+        renderQueues();
+    }
+
+    function renderQueues() {
+        document.getElementById('activeCount').innerText = orders.length;
+
+        // Render ฝั่งนักเรียน
+        const userList = document.getElementById('userQueueList');
+        if (orders.length === 0) {
+            userList.innerHTML = '<p style="text-align:center; color:#6b7280;">ยังไม่มีคิวงานในขณะนี้</p>';
+        } else {
+            userList.innerHTML = orders.map(o => `
+                <div class="queue-item">
+                    <div>
+                        <strong style="font-size:1.1rem;">${o.qNum} — ${o.name} (${o.stuClass})</strong>
+                        <div style="font-size:0.9rem; color:#4b5563;">รับ: ${o.pickup} | ยอด ${o.total}.-</div>
+                    </div>
+                    <span class="badge ${o.status === 'done' ? 'done' : 'waiting'}">
+                        ${o.status === 'done' ? '🟢 เสร็จแล้ว มารับได้' : '🟡 กำลังทำ'}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Render ฝั่งร้านค้า (ตัวหนังสือใหญ่)
+        const adminList = document.getElementById('adminQueueList');
+        if (orders.length === 0) {
+            adminList.innerHTML = '<div class="card" style="text-align:center; font-size:1.3rem; color:#6b7280; padding:40px;">🎉 เคลียร์งานครบหมดแล้ว ไม่มีคิวค้างครับ</div>';
+        } else {
+            adminList.innerHTML = orders.map(o => `
+                <div class="admin-card ${o.status === 'done' ? 'is-done' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="admin-q-num">${o.qNum} — ${o.name} (${o.stuClass})</span>
+                        <span class="badge ${o.status === 'done' ? 'done' : 'waiting'}" style="font-size:1rem;">
+                            ${o.status === 'done' ? '🟢 เสร็จแล้ว' : '🟡 รอปริ้นท์'}
+                        </span>
+                    </div>
+                    <div class="admin-info">
+                        <b>งาน:</b> ${o.detail}<br>
+                        <b>เวลามารับ:</b> ${o.pickup}
+                    </div>
+                    <div class="admin-price">ยอดเก็บเงิน: ${o.total} บาท</div>
+                    <div class="admin-actions">
+                        ${o.status !== 'done' ? `<button class="btn-done" onclick="markDone(${o.id})">✅ กดเมื่อปริ้นท์เสร็จแล้ว</button>` : ''}
+                        <button class="btn-close" onclick="closeOrder(${o.id})">รับของแล้ว (ลบคิว)</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    renderQueues();
+</script>
+
+</body>
+</html>
